@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Taste Bud Takeover - Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= PAGE STRUCTURE ================= */
+html, body{
+    height:100%;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:url("https://images.unsplash.com/photo-1555992336-03a23c7b20ee") no-repeat center/cover;
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* DARK OVERLAY */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:-1;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background:rgba(0,0,0,0.75);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+/* LOGO BLOCK */
+.logo-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+}
+
+/* LOGO IMAGE */
+.logo-container img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #ffcc80;
+}
+
+/* SLOGAN */
+.slogan{
+    font-size:12px;
+    color:#ffcc80;
+    font-style:italic;
+}
+
+/* NAV LINKS */
+.nav-right a{
+    color:#fff3e0;
+    text-decoration:none;
+    margin:0 15px;
+    font-size:18px;
+    position:relative;
+}
+
+.nav-right a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:#ffcc80;
+    transition:0.3s;
+}
+
+.nav-right a:hover::after{
+    width:100%;
+}
+
+/* ================= HERO ================= */
+.hero{
+    width:60%;
+    margin:80px auto;
+    padding:40px;
+    text-align:center;
+    border-radius:20px;
+    background:rgba(255,140,0,0.25);
+    border:1px solid rgba(255,200,100,0.5);
+    backdrop-filter: blur(10px);
+}
+
+.hero h1{
+    font-family:'Pacifico', cursive;
+    font-size:50px;
+    color:#ffd699;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.85);
+    margin-top:auto;
+    font-size:14px;
+}
+
+/* ================= MASCOT ================= */
+#mascot{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:90px;
+    cursor:grab;
+    z-index:9999;
+}
+
+#mascot img{
+    width:100%;
+}
+
+/* EYES */
+.eyes{
+    position:absolute;
+    top:28%;
+    left:22%;
+    width:55%;
+    display:flex;
+    justify-content:space-between;
+}
+
+.eye{
+    width:14px;
+    height:14px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.pupil{
+    width:6px;
+    height:6px;
+    background:black;
+    border-radius:50%;
+}
+
+/* SPEECH BUBBLE */
+#bubble{
+    position:fixed;
+    bottom:120px;
+    right:20px;
+    background:#fff3cd;
+    color:#5a2d0c;
+    padding:10px 15px;
+    border-radius:15px;
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+
+    <!-- LOGO + SLOGAN -->
+    <div class="logo-container">
+        <img src="logo.jpg" alt="Logo">
+        <div class="slogan">Taste the Magic of Flavor 🍽️</div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="nav-right">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+    <h1>Welcome to Taste Bud Takeover 👨‍🍳</h1>
+    <p>Where every bite becomes an experience</p>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2026 Taste Bud Takeover | All Rights Reserved
+</footer>
+
+<!-- ================= MASCOT ================= -->
+<div id="mascot">
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+
+    <div class="eyes">
+        <div class="eye"><div class="pupil"></div></div>
+        <div class="eye"><div class="pupil"></div></div>
+    </div>
+</div>
+
+<div id="bubble">Hi! 🍽️</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+let mascot = document.getElementById("mascot");
+let pupils = document.querySelectorAll(".pupil");
+let bubble = document.getElementById("bubble");
+
+let dragging = false;
+let offsetX, offsetY;
+
+/* DRAG MASCOT */
+mascot.addEventListener("mousedown", (e)=>{
+    dragging = true;
+    offsetX = e.clientX - mascot.offsetLeft;
+    offsetY = e.clientY - mascot.offsetTop;
+});
+
+document.addEventListener("mousemove", (e)=>{
+    if(dragging){
+        mascot.style.left = (e.clientX - offsetX) + "px";
+        mascot.style.top = (e.clientY - offsetY) + "px";
+        mascot.style.right = "auto";
+        mascot.style.bottom = "auto";
+    }
+
+    /* EYES FOLLOW MOUSE */
+    pupils.forEach(p=>{
+        let rect = p.getBoundingClientRect();
+        let dx = e.clientX - rect.left;
+        let dy = e.clientY - rect.top;
+        let angle = Math.atan2(dy, dx);
+        p.style.transform = `translate(${Math.cos(angle)*3}px,${Math.sin(angle)*3}px)`;
+    });
+});
+
+document.addEventListener("mouseup", ()=>{
+    dragging = false;
+});
+
+/* CLICK BUBBLE */
+mascot.addEventListener("click", ()=>{
+    bubble.style.display = "block";
+    setTimeout(()=> bubble.style.display = "none", 2000);
+});
+
+</script>
+
+</body>
+</html>
